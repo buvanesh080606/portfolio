@@ -188,14 +188,18 @@
 
   <style id="kinetic-hero-styles">
     /* ==========================================================================
-   HERO KINETIC TYPOGRAPHY ANIMATION (ON-STATE TOGGLE)
-   ========================================================================== */
+       HERO ENGINEER MODE — INTERACTIVE BENTO COMMAND CENTER (ON-STATE TOGGLE)
+       ========================================================================== */
 
     /* Hero Container constraint */
     .sec.hero {
       position: relative !important;
       overflow: clip !important;
-      transition: background-color 0.6s ease;
+      transition: background-color 0.55s ease;
+    }
+
+    .sec.hero.is-engineer-mode .comp:not(.toggle-w) {
+      pointer-events: none !important;
     }
 
     /* Prominent Centered Toggle with High Z-Index */
@@ -203,18 +207,18 @@
     .toggle-comp,
     [data-hero="toggle"],
     .toggle-w {
-      z-index: 100 !important;
+      z-index: 120 !important;
       position: relative !important;
     }
 
     /* Toggle track and ball styling with spring physics & shadow */
     .toggle-slider {
       cursor: pointer;
-      transition: background-color 0.3s ease, border-color 0.3s ease !important;
+      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease !important;
     }
 
     .toggle-ball {
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease !important;
+      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.35s ease !important;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
       will-change: transform;
     }
@@ -225,176 +229,975 @@
       transform: translateX(100%) !important;
       background-color: #00F02A !important;
       border-color: #00F02A !important;
-      box-shadow: 0 0 16px rgba(0, 240, 42, 0.8), 0 2px 6px rgba(0, 0, 0, 0.4) !important;
+      box-shadow: 0 0 22px rgba(0, 240, 42, 0.85), 0 0 42px rgba(0, 240, 42, 0.35), 0 2px 6px rgba(0, 0, 0, 0.45) !important;
     }
 
     [data-css="toggle"]:has(input:checked) .toggle-slider,
     .toggle-w:has(input:checked) .toggle-slider {
-      background-color: #111111 !important;
-      border-color: #242424 !important;
-      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.5) !important;
+      background-color: #0c0f12 !important;
+      border-color: rgba(0, 240, 42, 0.45) !important;
+      box-shadow: 0 0 0 1px rgba(0, 240, 42, 0.18), 0 12px 32px rgba(0, 0, 0, 0.75) !important;
     }
 
-    /* Kinetic Stage & Dark Backdrop - Hardware Accelerated & Contained */
+    /* Engineer Mode Stage Container */
     .kinetic-hero-stage {
+      --mx: 50%;
+      --my: 50%;
       position: absolute !important;
       inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
       width: 100% !important;
       height: 100% !important;
-      overflow: hidden !important;
+      overflow-x: hidden !important;
+      overflow-y: auto !important;
       pointer-events: none;
       display: flex;
       justify-content: center;
-      align-items: center;
+      align-items: safe center;
+      padding: clamp(14px, 2.2vh, 26px) clamp(16px, 2.5vw, 34px);
       z-index: 85 !important;
       visibility: hidden;
       opacity: 0;
-      contain: paint;
+      font-family: 'Worksans', 'Work Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: #f5f2eb;
       will-change: opacity;
+      box-sizing: border-box;
+    }
+
+    .kinetic-hero-stage.is-active {
+      pointer-events: auto;
     }
 
     .kinetic-hero-backdrop {
       position: absolute !important;
       inset: 0 !important;
-      top: 0 !important;
-      left: 0 !important;
-      width: 100% !important;
-      height: 100% !important;
-      background: #080808 !important;
+      background:
+        radial-gradient(640px circle at var(--mx) var(--my), rgba(61, 119, 255, 0.16), transparent 55%),
+        radial-gradient(520px circle at 50% 44%, rgba(0, 240, 42, 0.08), transparent 60%),
+        #07080b !important;
       opacity: 0;
       z-index: 1;
       pointer-events: none;
     }
 
-    /* Diagonal Typography Strips Wrapper: Optimized render boundary */
-    .kinetic-strips-wrapper {
+    .kinetic-hero-backdrop::after {
+      content: "";
       position: absolute;
-      width: 135vw;
-      height: 145vh;
+      inset: 0;
+      background-image:
+        radial-gradient(rgba(255, 255, 255, 0.085) 1px, transparent 1px);
+      background-size: 26px 26px;
+      mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 85% 80% at 50% 50%, #000 35%, transparent 100%);
+      pointer-events: none;
+    }
+
+    /* Ultra-subtle drifting ambient watermark behind the cards */
+    .em-bg-ribbon {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      transform: rotate(-12.5deg) translateZ(0);
-      transform-origin: center center;
-      z-index: 2;
-      overflow: visible;
+      justify-content: space-between;
+      padding: 6vh 0;
       pointer-events: none;
-      backface-visibility: hidden;
-    }
-
-    /* Horizontal Typography Strips with hardware acceleration */
-    .kinetic-row {
-      position: relative;
-      width: 100%;
-      display: flex;
-      align-items: center;
-      overflow: visible;
-      white-space: nowrap;
+      overflow: hidden;
+      opacity: 0.04;
       user-select: none;
-      pointer-events: none;
-      margin-top: -1.25vw;
-      line-height: 0.95;
-      contain: layout paint;
-      transform: translateZ(0);
-      backface-visibility: hidden;
     }
 
-    /* Staggered Font Sizing across Rows */
-    .kinetic-row-0 {
-      font-size: clamp(3.8rem, 11vw, 11rem);
-    }
-
-    .kinetic-row-1 {
-      font-size: clamp(5.2rem, 15vw, 15.5rem);
-    }
-
-    .kinetic-row-2 {
-      font-size: clamp(3.6rem, 10vw, 10.5rem);
-    }
-
-    .kinetic-row-3 {
-      font-size: clamp(5.8rem, 16.5vw, 17.5rem);
-    }
-
-    .kinetic-row-4 {
-      font-size: clamp(4.2rem, 12vw, 12.5rem);
-    }
-
-    .kinetic-row-5 {
-      font-size: clamp(5.4rem, 14.5vw, 15rem);
-    }
-
-    .kinetic-row-6 {
-      font-size: clamp(3.8rem, 11vw, 11rem);
-    }
-
-    .kinetic-track {
+    .em-bg-track {
       display: flex;
-      flex-shrink: 0;
       white-space: nowrap;
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(4.5rem, 9vw, 8.5rem);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffffff;
       will-change: transform;
     }
 
-    .kinetic-group {
+    .em-bg-track span {
+      padding-right: 3rem;
+    }
+
+    /* Main Bento Shell */
+    .em-shell {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1260px;
+      height: 100%;
+      max-height: 760px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      box-sizing: border-box;
+    }
+
+    /* Top Command Bar */
+    .em-topbar {
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 8px 14px;
+      border-radius: 14px;
+      background: rgba(15, 17, 23, 0.84);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       flex-shrink: 0;
-      white-space: nowrap;
     }
 
-    /* Box color matching kinetic hero backdrop (#080808) - Crisp, fast shadow */
-    .k-box {
-      display: inline-flex;
+    .em-brand {
+      display: flex;
       align-items: center;
-      justify-content: center;
-      background-color: #080808;
-      color: #F8F5EE;
-      padding: 0.05em 0.32em;
-      margin: 0 0.13em;
-      border-radius: 6px;
-      border: 1.5px solid rgba(255, 255, 255, 0.12);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.6);
-      font-family: 'Anton', Impact, Arial, sans-serif;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .em-pulse-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 999px;
+      background: #00F02A;
+      box-shadow: 0 0 12px #00F02A;
+      animation: emPulse 2s ease-in-out infinite;
+      flex-shrink: 0;
+    }
+
+    @keyframes emPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(0.82); }
+    }
+
+    .em-brand-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 16px;
+      letter-spacing: 0.06em;
       text-transform: uppercase;
-      letter-spacing: -0.01em;
-      line-height: 0.95em;
+      color: #f8f4ec;
       white-space: nowrap;
     }
 
-    /* Floating Visual Elements Between Typography Strips - GPU friendly */
-    .k-accent {
+    .em-brand-tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: #00F02A;
+      background: rgba(0, 240, 42, 0.1);
+      border: 1px solid rgba(0, 240, 42, 0.28);
+      padding: 3px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    /* Category Filter Pills */
+    .em-filters {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      padding: 3px;
+      border-radius: 999px;
+    }
+
+    .em-filter-btn {
+      appearance: none;
+      border: none;
+      background: transparent;
+      color: rgba(245, 242, 235, 0.65);
+      font-family: inherit;
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.03em;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+
+    .em-filter-btn:hover {
+      color: #ffffff;
+      background: rgba(255, 255, 255, 0.07);
+    }
+
+    .em-filter-btn.is-active {
+      background: #00F02A;
+      color: #050806;
+      font-weight: 800;
+      box-shadow: 0 0 16px rgba(0, 240, 42, 0.35);
+    }
+
+    /* Top Bar Quick Links */
+    .em-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .em-action-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      background: rgba(255, 255, 255, 0.04);
+      color: #f5f2eb;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .em-action-btn:hover {
+      border-color: rgba(255, 255, 255, 0.35);
+      background: rgba(255, 255, 255, 0.11);
+      transform: translateY(-1px);
+    }
+
+    .em-action-btn.primary {
+      background: #ffe600;
+      border-color: #ffe600;
+      color: #080808;
+    }
+
+    .em-action-btn.primary:hover {
+      background: #fff04d;
+      box-shadow: 0 4px 18px rgba(255, 230, 0, 0.28);
+    }
+
+    /* Bento Grid Rows */
+    .em-grid-top {
+      display: grid;
+      grid-template-columns: 1.2fr 0.78fr 1.12fr;
+      gap: 12px;
+      flex: 1.2;
+      min-height: 0;
+    }
+
+    .em-grid-bottom {
+      display: grid;
+      grid-template-columns: 1.54fr 1fr;
+      gap: 12px;
+      flex: 0.84;
+      min-height: 0;
+    }
+
+    /* Shared Obsidian Bento Card */
+    .em-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      background: linear-gradient(160deg, rgba(20, 23, 31, 0.88) 0%, rgba(11, 13, 18, 0.94) 100%);
+      border: 1px solid rgba(255, 255, 255, 0.085);
+      border-radius: 18px;
+      padding: 15px 17px;
+      overflow: hidden;
+      min-height: 0;
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.07),
+        0 18px 40px rgba(0, 0, 0, 0.45);
+      transition: border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+
+    .em-card:hover {
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .em-card-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 11px;
+      flex-shrink: 0;
+    }
+
+    .em-card-kicker {
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.56);
+    }
+
+    .em-card-pill {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(61, 119, 255, 0.14);
+      border: 1px solid rgba(61, 119, 255, 0.32);
+      color: #8ab4ff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* CARD 1: Tech Stack Matrix */
+    .em-tech-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 7px;
+      flex: 1;
+      align-content: center;
+    }
+
+    .em-tech-pill {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.032);
+      border: 1px solid rgba(255, 255, 255, 0.075);
+      color: #f3efe6;
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.2s ease, background 0.2s ease, opacity 0.22s ease, box-shadow 0.22s ease;
+      min-width: 0;
+    }
+
+    .em-tech-pill:hover {
+      transform: translateY(-2px);
+      background: rgba(255, 255, 255, 0.075);
+      border-color: rgba(255, 255, 255, 0.24);
+    }
+
+    .em-tech-pill.is-selected {
+      background: rgba(0, 240, 42, 0.12);
+      border-color: rgba(0, 240, 42, 0.65);
+      box-shadow: 0 0 18px rgba(0, 240, 42, 0.16);
+    }
+
+    .em-tech-pill.is-traced {
+      background: rgba(61, 119, 255, 0.18);
+      border-color: rgba(61, 119, 255, 0.78);
+      box-shadow: 0 0 20px rgba(61, 119, 255, 0.26);
+      transform: translateY(-1px);
+    }
+
+    .em-tech-pill.is-dimmed {
+      opacity: 0.24;
+      transform: scale(0.97);
+    }
+
+    .em-tech-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      background: rgba(255, 255, 255, 0.94);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      margin: 0 0.28em;
-      vertical-align: middle;
-      position: relative;
+      flex-shrink: 0;
+      padding: 3px;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.35);
     }
 
-    .k-accent-img {
-      height: 0.74em;
-      width: auto;
+    .em-tech-icon.is-dark-badge {
+      background: #141923;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 4px;
+    }
+
+    .em-tech-icon img,
+    .em-tech-icon svg {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+      display: block;
+    }
+
+    .em-tech-name {
+      font-size: 11.5px;
+      font-weight: 600;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #f3efe6;
+    }
+
+    /* CARD 2: Center Power Core (Houses real Toggle Switch) */
+    .em-core-card {
+      justify-content: space-between;
+      align-items: center;
+      text-align: center;
+      background:
+        radial-gradient(circle at 50% 44%, rgba(0, 240, 42, 0.13), transparent 62%),
+        linear-gradient(170deg, rgba(16, 22, 20, 0.9) 0%, rgba(9, 11, 14, 0.96) 100%);
+      border-color: rgba(0, 240, 42, 0.22);
+    }
+
+    .em-core-head {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+    }
+
+    .em-core-status {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #00F02A;
+    }
+
+    .em-core-sub {
+      font-size: 11px;
+      color: rgba(245, 242, 235, 0.55);
+    }
+
+    .em-toggle-socket {
+      position: relative;
+      width: 196px;
+      height: 112px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .em-reactor-ring {
+      position: absolute;
+      inset: 4px;
+      border-radius: 999px;
+      border: 1px dashed rgba(0, 240, 42, 0.32);
+      box-shadow: 0 0 36px rgba(0, 240, 42, 0.12), inset 0 0 24px rgba(0, 240, 42, 0.08);
+      animation: emRingBreath 3.4s ease-in-out infinite;
       pointer-events: none;
     }
 
-    .k-accent-video {
-      height: 0.74em;
-      width: 1.15em;
-      object-fit: cover;
-      border-radius: 8px;
-      border: 2px solid #00F02A;
-      box-shadow: 0 0 20px rgba(0, 240, 42, 0.45);
+    .em-reactor-ring::after {
+      content: "";
+      position: absolute;
+      inset: -9px;
+      border-radius: 999px;
+      border: 1px solid rgba(61, 119, 255, 0.18);
+    }
+
+    @keyframes emRingBreath {
+      0%, 100% { transform: scale(1); opacity: 0.85; }
+      50% { transform: scale(1.035); opacity: 1; }
+    }
+
+    .em-core-hint {
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(245, 242, 235, 0.45);
+      margin-top: -2px;
+    }
+
+    .em-core-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+      width: 100%;
+    }
+
+    .em-stat {
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      border-radius: 10px;
+      padding: 7px 4px;
+    }
+
+    .em-stat-val {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: 19px;
+      line-height: 1;
+      color: #f8f4ec;
+      letter-spacing: 0.02em;
+    }
+
+    .em-stat-val.accent-lime { color: #00F02A; }
+    .em-stat-val.accent-yellow { color: #ffe600; }
+    .em-stat-val.accent-blue { color: #6ea8fe; }
+
+    .em-stat-lbl {
+      font-size: 9.5px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: rgba(245, 242, 235, 0.52);
+      margin-top: 3px;
+    }
+
+    /* CARD 3: Live Architecture Inspector */
+    .em-inspector-body {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      flex: 1;
+      gap: 10px;
+      min-height: 0;
+    }
+
+    .em-insp-title-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .em-insp-title {
+      font-family: 'Anton', Impact, sans-serif;
+      font-size: clamp(1.35rem, 2.1vw, 1.85rem);
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #f8f4ec;
+      line-height: 1.05;
+    }
+
+    .em-insp-role {
+      font-size: 11px;
+      font-weight: 700;
+      color: #00F02A;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      margin-top: 3px;
+    }
+
+    .em-insp-desc {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: rgba(245, 242, 235, 0.78);
+    }
+
+    /* Pipeline Strip */
+    .em-pipeline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: rgba(0, 0, 0, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      overflow-x: auto;
+    }
+
+    .em-pipe-node {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #dce7ff;
+      background: rgba(61, 119, 255, 0.16);
+      border: 1px solid rgba(61, 119, 255, 0.34);
+      padding: 3px 8px;
+      border-radius: 6px;
+      white-space: nowrap;
+    }
+
+    .em-pipe-arrow {
+      font-size: 11px;
+      color: rgba(0, 240, 42, 0.75);
+      font-weight: 800;
+      flex-shrink: 0;
+    }
+
+    .em-insp-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .em-insp-tag {
+      font-size: 10.5px;
+      font-weight: 600;
+      color: rgba(245, 242, 235, 0.85);
+      background: rgba(255, 255, 255, 0.055);
+      border: 1px solid rgba(255, 255, 255, 0.11);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* CARD 4: Shipped Systems (Interactive Project Switcher) */
+    .em-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 9px;
+      flex: 1;
+      min-height: 0;
+    }
+
+    .em-proj-card {
+      appearance: none;
+      text-align: left;
+      font-family: inherit;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 5px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.028);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      color: #f5f2eb;
+      cursor: pointer;
+      transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+      min-width: 0;
+    }
+
+    .em-proj-card:hover,
+    .em-proj-card.is-active {
+      background: rgba(61, 119, 255, 0.13);
+      border-color: rgba(61, 119, 255, 0.62);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 22px rgba(61, 119, 255, 0.16);
+    }
+
+    .em-proj-card.is-related {
+      border-color: rgba(0, 240, 42, 0.55);
+      background: rgba(0, 240, 42, 0.08);
+    }
+
+    .em-proj-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .em-proj-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .em-proj-type {
+      font-size: 9.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.07);
+      color: #9ec0ff;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .em-proj-summary {
+      font-size: 11px;
+      line-height: 1.38;
+      color: rgba(245, 242, 235, 0.66);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    /* CARD 5: Recognition & Direct Actions */
+    .em-wins-list {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .em-wins-list li {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11.5px;
+      padding: 6px 9px;
+      border-radius: 9px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .em-win-title {
+      font-weight: 600;
+      color: #f5f2eb;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .em-win-badge {
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: #ffe600;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .em-card-footer-cta {
+      margin-top: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .em-edu-line {
+      font-size: 10.5px;
+      color: rgba(245, 242, 235, 0.58);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Lock outer page scroll cleanly while Engineer Mode overlay is open on tablet/mobile */
+    html.em-scroll-lock,
+    html.em-scroll-lock body {
+      overflow: hidden !important;
+    }
+
+    /* Tablet & Compact Laptop Layout (<= 1040px): Fixed full-viewport sheet + sticky Power Core dock */
+    @media screen and (max-width: 1040px) {
+      .sec.hero.is-engineer-mode {
+        overflow: visible !important;
+        z-index: 999 !important;
+      }
+
+      .sec.hero.is-engineer-mode .comp.toggle-w {
+        z-index: 1030 !important;
+      }
+
+      .kinetic-hero-stage {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        height: 100dvh !important;
+        z-index: 1000 !important;
+        align-items: flex-start;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        overscroll-behavior: contain;
+        -webkit-overflow-scrolling: touch;
+        touch-action: pan-y;
+        background: #07080b !important;
+        padding: 12px 18px calc(28px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .kinetic-hero-backdrop {
+        position: fixed !important;
+        inset: 0 !important;
+      }
+
+      .em-bg-ribbon {
+        display: none !important;
+      }
+
+      .em-shell {
+        height: auto;
+        max-height: none;
+        gap: 12px;
+        padding-bottom: 10px;
+      }
+
+      /* Promote cards to direct children of .em-shell so sticky Power Core stays pinned across full scroll */
+      .em-grid-top {
+        display: contents;
+      }
+
+      .em-core-card {
+        order: -3;
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 50 !important;
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        padding: 10px 16px;
+        gap: 14px;
+        text-align: left;
+        border-radius: 16px;
+        background:
+          radial-gradient(circle at 85% 50%, rgba(0, 240, 42, 0.14), transparent 55%),
+          rgba(9, 13, 13, 0.98);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        box-shadow: 0 -14px 0 #07080b, 0 12px 28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(0, 240, 42, 0.24);
+      }
+
+      .em-core-head {
+        align-items: flex-start;
+        gap: 2px;
+      }
+
+      .em-core-hint {
+        display: none;
+      }
+
+      .em-toggle-socket {
+        width: 132px;
+        height: 68px;
+      }
+
+      .em-core-stats {
+        max-width: 240px;
+      }
+
+      .em-topbar {
+        order: -2;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+      }
+
+      .em-tech-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+
+      .em-grid-bottom {
+        grid-template-columns: 1fr;
+        flex: none;
+        gap: 12px;
+      }
+    }
+
+    /* Mobile Phones Layout (<= 767px) */
+    @media screen and (max-width: 767px) {
+      .kinetic-hero-stage {
+        padding: 10px 12px calc(32px + env(safe-area-inset-bottom, 0px));
+      }
+
+      .em-shell {
+        gap: 10px;
+      }
+
+      .em-core-card {
+        padding: 8px 12px;
+        gap: 10px;
+        border-radius: 14px;
+      }
+
+      .em-core-stats {
+        display: none;
+      }
+
+      .em-toggle-socket {
+        width: 112px;
+        height: 58px;
+      }
+
+      .em-topbar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 9px;
+        padding: 10px 12px;
+      }
+
+      .em-brand {
+        justify-content: space-between;
+      }
+
+      .em-filters {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 5px;
+        border-radius: 12px;
+        padding: 5px;
+        overflow: visible;
+        max-width: 100%;
+      }
+
+      .em-filter-btn {
+        padding: 6px 10px;
+        font-size: 11px;
+      }
+
+      .em-actions {
+        display: flex;
+        width: 100%;
+        gap: 8px;
+      }
+
+      .em-actions .em-action-btn {
+        flex: 1;
+        justify-content: center;
+        padding: 8px 10px;
+        font-size: 11px;
+      }
+
+      .em-card {
+        padding: 14px;
+        border-radius: 15px;
+      }
+
+      .em-card-head {
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+
+      .em-tech-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 7px;
+      }
+
+      .em-tech-pill {
+        padding: 8px 9px;
+      }
+
+      .em-projects-grid {
+        grid-template-columns: 1fr;
+        gap: 8px;
+      }
+
+      .em-proj-summary {
+        -webkit-line-clamp: 3;
+      }
+
+      .em-wins-list li {
+        padding: 7px 9px;
+        font-size: 11.5px;
+      }
+
+      .em-card-footer-cta {
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+    }
+
+    /* Compact Small Phones (<= 380px) */
+    @media screen and (max-width: 380px) {
+      .em-tech-name {
+        font-size: 11px;
+      }
+
+      .em-tech-icon {
+        width: 22px;
+        height: 22px;
+      }
+
+      .em-brand-title {
+        font-size: 14.5px;
+      }
     }
 
     @media (prefers-reduced-motion: reduce) {
-
-      .kinetic-track,
-      .kinetic-row,
-      .k-accent {
+      .em-pulse-dot,
+      .em-reactor-ring,
+      .em-bg-track {
         animation: none !important;
       }
     }
@@ -1769,19 +2572,6 @@
         padding: 0 0.25rem !important;
       }
 
-      .kinetic-row-0,
-      .kinetic-row-2,
-      .kinetic-row-6 {
-        font-size: clamp(2.2rem, 10vw, 4rem) !important;
-      }
-
-      .kinetic-row-1,
-      .kinetic-row-3,
-      .kinetic-row-4,
-      .kinetic-row-5 {
-        font-size: clamp(2.8rem, 12.5vw, 5.2rem) !important;
-      }
-
       /* Flower Showcase — Mobile 60 FPS GPU-Optimized */
       .flower-anim-track {
         height: 220svh !important;
@@ -2165,56 +2955,246 @@
   <div id="smooth-wrapper" data-start="hidden" class="scroll-wrapper" style="opacity: 1; visibility: inherit;">
     <main id="smooth-content" class="main">
       <header id="hero" data-module="hero" class="sec hero">
-        <div class="kinetic-hero-stage" data-hero="kinetic-stage">
+        <div class="kinetic-hero-stage" data-hero="kinetic-stage" aria-hidden="true">
           <div class="kinetic-hero-backdrop"></div>
-          <div class="kinetic-strips-wrapper">
-            <div class="kinetic-row kinetic-row-0" data-row="0">
-              <div class="kinetic-track" data-direction="left" data-speed="28">
-                <div class="kinetic-group"><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span></div>
+
+          <!-- Ultra-subtle ambient typography depth -->
+          <div class="em-bg-ribbon" aria-hidden="true">
+            <div class="em-bg-track" data-em-track="left">
+              <span>AI &amp; ML SYSTEMS • FULL-STACK ARCHITECTURE • PRODUCTION APIs •</span>
+              <span>AI &amp; ML SYSTEMS • FULL-STACK ARCHITECTURE • PRODUCTION APIs •</span>
+            </div>
+            <div class="em-bg-track" data-em-track="right">
+              <span>REACT • NEXT.JS • PYTHON • FASTAPI • DJANGO • POSTGRESQL •</span>
+              <span>REACT • NEXT.JS • PYTHON • FASTAPI • DJANGO • POSTGRESQL •</span>
+            </div>
+          </div>
+
+          <!-- Interactive Engineer Mode Bento Command Center -->
+          <div class="em-shell">
+            <!-- Top Command Bar -->
+            <div class="em-topbar em-anim-item">
+              <div class="em-brand">
+                <span class="em-pulse-dot" aria-hidden="true"></span>
+                <span class="em-brand-title">V. S. Buvanesh Raj</span>
+                <span class="em-brand-tag">Engineer Mode</span>
+              </div>
+
+              <div class="em-filters" role="tablist" aria-label="Filter tech stack">
+                <button type="button" class="em-filter-btn is-active" data-em-filter="all" role="tab" aria-selected="true">All Stack</button>
+                <button type="button" class="em-filter-btn" data-em-filter="frontend" role="tab" aria-selected="false">Frontend</button>
+                <button type="button" class="em-filter-btn" data-em-filter="backend" role="tab" aria-selected="false">Backend</button>
+                <button type="button" class="em-filter-btn" data-em-filter="ai" role="tab" aria-selected="false">AI &amp; Data</button>
+                <button type="button" class="em-filter-btn" data-em-filter="mobile" role="tab" aria-selected="false">Mobile &amp; Cloud</button>
+              </div>
+
+              <div class="em-actions">
+                <a href="resume.html" class="em-action-btn primary">Resume ↗</a>
+                <button type="button" class="em-action-btn" data-em-jump="#content">Projects ↓</button>
               </div>
             </div>
-            <div class="kinetic-row kinetic-row-1" data-row="1">
-              <div class="kinetic-track" data-direction="right" data-speed="20">
-                <div class="kinetic-group"><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">MongoDB</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">Node.js</span><span class="k-accent"><img src="./assets/tech-icons/nodejs.png" alt="Node.js" class="k-accent-img"></span></div>
-              </div>
+
+            <!-- Row 1: Core Stack | Center Power Core | Live Inspector -->
+            <div class="em-grid-top">
+              <!-- CARD 1: Interactive Tech Stack Matrix -->
+              <section class="em-card em-anim-item" aria-label="Core Tech Stack">
+                <div class="em-card-head">
+                  <span class="em-card-kicker">Core Tech Matrix</span>
+                  <span class="em-card-pill" id="em-stack-count">12 Technologies</span>
+                </div>
+                <div class="em-tech-grid" id="em-tech-grid">
+                  <button type="button" class="em-tech-pill is-selected" data-tech="react" data-cats="frontend">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/react.png" alt="React.js"></span>
+                    <span class="em-tech-name">React.js</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="nextjs" data-cats="frontend backend">
+                    <span class="em-tech-icon is-dark-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" stroke="#f5f2eb" stroke-width="1.8"/><path d="M8.5 16V8.5L16.8 18.5M15.5 8.5V13.5" stroke="#f5f2eb" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </span>
+                    <span class="em-tech-name">Next.js</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="typescript" data-cats="frontend backend">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/typescript.png" alt="TypeScript"></span>
+                    <span class="em-tech-name">TypeScript</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="tailwind" data-cats="frontend">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS"></span>
+                    <span class="em-tech-name">Tailwind</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="python" data-cats="backend ai">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/python.png" alt="Python"></span>
+                    <span class="em-tech-name">Python</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="fastapi" data-cats="backend ai">
+                    <span class="em-tech-icon is-dark-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><circle cx="12" cy="12" r="10" fill="#009688"/><path d="M13 6L8 13h4l-1 5 5-7h-4l1-5z" fill="#fff"/></svg>
+                    </span>
+                    <span class="em-tech-name">FastAPI</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="django" data-cats="backend">
+                    <span class="em-tech-icon is-dark-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5" fill="#092E20"/><text x="12" y="16" text-anchor="middle" fill="#44B78B" font-family="Arial,sans-serif" font-weight="800" font-size="11">dj</text></svg>
+                    </span>
+                    <span class="em-tech-name">Django</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="nodejs" data-cats="backend">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/nodejs.png" alt="Node.js"></span>
+                    <span class="em-tech-name">Node.js</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="postgresql" data-cats="backend ai">
+                    <span class="em-tech-icon is-dark-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><ellipse cx="12" cy="7" rx="7" ry="3.2" stroke="#60a5fa" stroke-width="1.8"/><path d="M5 7v10c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2V7M5 12c0 1.8 3.1 3.2 7 3.2s7-1.4 7-3.2" stroke="#60a5fa" stroke-width="1.8"/></svg>
+                    </span>
+                    <span class="em-tech-name">PostgreSQL</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="mongodb" data-cats="backend">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB"></span>
+                    <span class="em-tech-name">MongoDB</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="flutter" data-cats="mobile frontend">
+                    <span class="em-tech-icon is-dark-badge" aria-hidden="true">
+                      <svg viewBox="0 0 24 24" fill="none"><path d="M13.5 3L4.5 12l2.8 2.8L19.1 3h-5.6z" fill="#54C5F8"/><path d="M13.5 11.2L8.7 16l2.8 2.8 7.6-7.6h-5.6z" fill="#29B6F6"/><path d="M11.5 18.8l2 2.2h5.6l-4.8-5-2.8 2.8z" fill="#01579B"/></svg>
+                    </span>
+                    <span class="em-tech-name">Flutter</span>
+                  </button>
+                  <button type="button" class="em-tech-pill" data-tech="firebase" data-cats="mobile backend">
+                    <span class="em-tech-icon"><img src="./assets/tech-icons/firebase.png" alt="Firebase"></span>
+                    <span class="em-tech-name">Firebase</span>
+                  </button>
+                </div>
+              </section>
+
+              <!-- CARD 2: Center Power Core (Real Toggle Docks Here) -->
+              <section class="em-card em-core-card em-anim-item" aria-label="Power Core Control">
+                <div class="em-core-head">
+                  <span class="em-core-status">Systems Online</span>
+                  <span class="em-core-sub">Interactive Architecture Map</span>
+                </div>
+
+                <div class="em-toggle-socket" id="em-toggle-slot" aria-hidden="true">
+                  <div class="em-reactor-ring"></div>
+                </div>
+
+                <span class="em-core-hint">Flip Switch or Press Esc</span>
+
+                <div class="em-core-stats">
+                  <div class="em-stat">
+                    <div class="em-stat-val accent-lime">5+</div>
+                    <div class="em-stat-lbl">Apps</div>
+                  </div>
+                  <div class="em-stat">
+                    <div class="em-stat-val accent-blue">6</div>
+                    <div class="em-stat-lbl">Internships</div>
+                  </div>
+                  <div class="em-stat">
+                    <div class="em-stat-val accent-yellow">3</div>
+                    <div class="em-stat-lbl">Awards</div>
+                  </div>
+                </div>
+              </section>
+
+              <!-- CARD 3: Live Architecture Inspector -->
+              <section class="em-card em-anim-item" aria-label="Live Stack Inspector" id="em-inspector">
+                <div class="em-card-head">
+                  <span class="em-card-kicker" id="em-insp-kicker">Stack Inspector</span>
+                  <span class="em-card-pill" id="em-insp-badge">Frontend UI</span>
+                </div>
+                <div class="em-inspector-body">
+                  <div>
+                    <div class="em-insp-title-row">
+                      <h2 class="em-insp-title" id="em-insp-title">React.js</h2>
+                    </div>
+                    <div class="em-insp-role" id="em-insp-role">Component Architecture &amp; Interactive Portals</div>
+                  </div>
+                  <p class="em-insp-desc" id="em-insp-desc">
+                    Building fast, stateful web interfaces with modular hooks, responsive dashboards, and smooth client-side workflows across recruiter and campus platforms.
+                  </p>
+                  <div class="em-pipeline" id="em-insp-pipeline" aria-label="Architecture flow">
+                    <span class="em-pipe-node">React + Vite</span>
+                    <span class="em-pipe-arrow">→</span>
+                    <span class="em-pipe-node">REST APIs</span>
+                    <span class="em-pipe-arrow">→</span>
+                    <span class="em-pipe-node">Live UI State</span>
+                  </div>
+                  <div class="em-insp-tags" id="em-insp-tags">
+                    <span class="em-insp-tag">Used in: Overseas RMS</span>
+                    <span class="em-insp-tag">FreshVerse AI</span>
+                  </div>
+                </div>
+              </section>
             </div>
-            <div class="kinetic-row kinetic-row-2" data-row="2">
-              <div class="kinetic-track" data-direction="left" data-speed="32">
-                <div class="kinetic-group"><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span></div>
-              </div>
-            </div>
-            <div class="kinetic-row kinetic-row-3" data-row="3">
-              <div class="kinetic-track" data-direction="right" data-speed="18">
-                <div class="kinetic-group"><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span></div>
-              </div>
-            </div>
-            <div class="kinetic-row kinetic-row-4" data-row="4">
-              <div class="kinetic-track" data-direction="left" data-speed="24">
-                <div class="kinetic-group"><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span></div>
-              </div>
-            </div>
-            <div class="kinetic-row kinetic-row-5" data-row="5">
-              <div class="kinetic-track" data-direction="right" data-speed="22">
-                <div class="kinetic-group"><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span></div>
-              </div>
-            </div>
-            <div class="kinetic-row kinetic-row-6" data-row="6">
-              <div class="kinetic-track" data-direction="left" data-speed="26">
-                <div class="kinetic-group"><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span></div>
-                <div class="kinetic-group" aria-hidden="true"><span class="k-box">Django</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Django" class="k-accent-img"></span><span class="k-box">MySQL</span><span class="k-box">Firebase</span><span class="k-accent"><img src="./assets/tech-icons/firebase.png" alt="Firebase" class="k-accent-img"></span><span class="k-box">JavaScript</span><span class="k-accent"><img src="./assets/tech-icons/javascript.png" alt="JavaScript" class="k-accent-img"></span><span class="k-box">TypeScript</span><span class="k-accent"><img src="./assets/tech-icons/typescript.png" alt="TypeScript" class="k-accent-img"></span><span class="k-box">React.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="React.js" class="k-accent-img"></span><span class="k-box">Express.js</span><span class="k-accent"><img src="./assets/tech-icons/express.png" alt="Express.js" class="k-accent-img"></span><span class="k-box">FastAPI</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="FastAPI" class="k-accent-img"></span><span class="k-box">Next.js</span><span class="k-accent"><img src="./assets/tech-icons/react.png" alt="Next.js" class="k-accent-img"></span><span class="k-box">PostgreSQL</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="PostgreSQL" class="k-accent-img"></span><span class="k-box">Flutter</span><span class="k-accent"><img src="./assets/tech-icons/mongodb.png" alt="MongoDB" class="k-accent-img"></span><span class="k-box">Python</span><span class="k-accent"><img src="./assets/tech-icons/python.png" alt="Python" class="k-accent-img"></span><span class="k-box">Java</span><span class="k-accent"><img src="./assets/tech-icons/java.png" alt="Java" class="k-accent-img"></span><span class="k-box">Tailwind CSS</span><span class="k-accent"><img src="./assets/tech-icons/tailwindcss.png" alt="Tailwind CSS" class="k-accent-img"></span></div>
-              </div>
+
+            <!-- Row 2: Shipped Systems Tracer | Recognition & Direct Actions -->
+            <div class="em-grid-bottom">
+              <!-- CARD 4: Interactive Shipped Systems -->
+              <section class="em-card em-anim-item" aria-label="Shipped Systems">
+                <div class="em-card-head">
+                  <span class="em-card-kicker">Shipped Systems — Hover or Click to Trace Stack</span>
+                  <span class="em-card-pill">Live Dependency Map</span>
+                </div>
+                <div class="em-projects-grid" id="em-projects-grid">
+                  <button type="button" class="em-proj-card" data-project="bloodchain">
+                    <div class="em-proj-top">
+                      <span class="em-proj-name">BloodChain AI</span>
+                      <span class="em-proj-type">AI &amp; ML</span>
+                    </div>
+                    <div class="em-proj-summary">7-day blood demand forecasting, shortage alerts, and inter-hospital transfer optimization.</div>
+                  </button>
+                  <button type="button" class="em-proj-card" data-project="vigilops">
+                    <div class="em-proj-top">
+                      <span class="em-proj-name">VigilOps AI</span>
+                      <span class="em-proj-type">Infra Ops</span>
+                    </div>
+                    <div class="em-proj-summary">Real-time server telemetry, Digital Twin outage simulations, and AI Copilot auto-healing.</div>
+                  </button>
+                  <button type="button" class="em-proj-card" data-project="overseas">
+                    <div class="em-proj-top">
+                      <span class="em-proj-name">Overseas Recruitment</span>
+                      <span class="em-proj-type">Full-Stack</span>
+                    </div>
+                    <div class="em-proj-summary">Multi-role Gulf recruitment platform for admins, recruiters, and candidates with scheduling.</div>
+                  </button>
+                  <button type="button" class="em-proj-card" data-project="freshverse">
+                    <div class="em-proj-top">
+                      <span class="em-proj-name">FreshVerse AI</span>
+                      <span class="em-proj-type">AI Portal</span>
+                    </div>
+                    <div class="em-proj-summary">Smart campus portal combining timetables, faculty tracking, bus routes, and an AI assistant.</div>
+                  </button>
+                </div>
+              </section>
+
+              <!-- CARD 5: Recognition & Credentials -->
+              <section class="em-card em-anim-item" aria-label="Recognition and Education">
+                <div class="em-card-head">
+                  <span class="em-card-kicker">Recognition &amp; Credentials</span>
+                  <span class="em-card-pill" style="background:rgba(255,230,0,0.14);border-color:rgba(255,230,0,0.34);color:#ffe600;">7 Certs</span>
+                </div>
+                <ul class="em-wins-list">
+                  <li>
+                    <span class="em-win-title">🏆 QRUSH Technical Competition</span>
+                    <span class="em-win-badge">1st Prize</span>
+                  </li>
+                  <li>
+                    <span class="em-win-title">🏆 DRAIGONX-2026 IntelliQuest</span>
+                    <span class="em-win-badge">1st Prize</span>
+                  </li>
+                  <li>
+                    <span class="em-win-title">🥈 QUBEIT'26 Pitching Event</span>
+                    <span class="em-win-badge">2nd Prize</span>
+                  </li>
+                </ul>
+                <div class="em-card-footer-cta">
+                  <span class="em-edu-line">B.E. CSE (AI &amp; ML) • 2024–2028</span>
+                  <button type="button" class="em-action-btn" data-em-jump="#contact">Contact →</button>
+                </div>
+              </section>
             </div>
           </div>
         </div>
         <div class="comp">
-          <h1 data-hero="title" class="font-c hero-text"><span class="main-he-span">Building Scalable</span><span
-              class="main-he-span">Digital Experiences.</span></h1>
+          <h1 data-hero="title" class="font-c hero-text"><span class="main-he-span">Crafting Resilient</span><span
+              class="main-he-span">AI &amp; Web Software.</span></h1>
         </div>
         <div class="comp toggle-w"><svg xmlns="http://www.w3.org/2000/svg" width="100%" fill="none"
             viewBox="0 0 1384 1012" data-hero="scribble" class="scribbles-svg">
@@ -2261,7 +3241,7 @@
                 <path fill="currentColor" d="M0 0h1383.96v1011.61H0z"></path>
               </clippath>
             </defs>
-          </svg><label data-css="toggle" aria-role="switch" aria-label="turn gsap on" data-hero="toggle"
+          </svg><label data-css="toggle" aria-role="switch" aria-label="Toggle tech stack showcase" data-hero="toggle"
             class="toggle-w" style="translate: none; rotate: none; scale: none; transform: translate(0px, 0px);">
             <div class="toggle-slider-shadow"></div><input type="checkbox" class="toggle-html-input"><span
               class="toggle-slider">
@@ -2269,7 +3249,7 @@
             </span>
           </label></div>
         <div class="comp">
-          <div data-hero="par" class="par-base _w-ch">Engineering scalable digital systems, intelligent backends, and seamless user experiences. Bridging complex architecture with thoughtful frontend craftsmanship.</div>
+          <div data-hero="par" class="par-base _w-ch">Full-stack developer and AI/ML engineer building production systems, clean APIs, and refined interfaces from idea to launch.</div>
         </div>
 
   </div>
@@ -2299,9 +3279,160 @@
           parSplit,
           isIn = false,
           marqueeTweens = [],
-          driftTweens = [],
-          floatingAccentsTweens = [],
-          isKineticActive = false;
+          activeHeroTl = null,
+          isKineticActive = false,
+          emInitialized = false;
+
+        /** -- Engineer Mode Authentic Data Model */
+        const EM_TECH = {
+          react: {
+            name: "React.js",
+            badge: "Frontend UI",
+            role: "Component Architecture & Interactive Portals",
+            desc: "Building fast, stateful web interfaces with modular hooks, responsive dashboards, and smooth workflows across recruiter and campus platforms.",
+            pipeline: ["React + Vite", "REST APIs", "Live UI State"],
+            projects: ["overseas", "freshverse"],
+            tags: ["Overseas RMS", "FreshVerse AI", "Hooks & SPA"]
+          },
+          nextjs: {
+            name: "Next.js",
+            badge: "Full-Stack Web",
+            role: "Production App Router & AI Frontends",
+            desc: "Shipping full-stack web apps with server-rendered routes, optimized bundles, and real-time dashboards backed by Python ML services.",
+            pipeline: ["Next.js UI", "FastAPI ML", "PostgreSQL"],
+            projects: ["bloodchain"],
+            tags: ["BloodChain AI", "SSR / App Router", "Vercel Deploy"]
+          },
+          typescript: {
+            name: "TypeScript",
+            badge: "Type-Safe Web",
+            role: "Predictable Full-Stack Contracts",
+            desc: "Enforcing clean API schemas, strict component props, and maintainable client-server interfaces across modern React and Node codebases.",
+            pipeline: ["Typed Models", "API Contracts", "Zero-Surprise UI"],
+            projects: ["bloodchain", "vigilops"],
+            tags: ["Strict Typing", "API Schemas", "Clean Refactoring"]
+          },
+          tailwind: {
+            name: "Tailwind CSS",
+            badge: "Design Systems",
+            role: "Rapid Responsive Styling & Polish",
+            desc: "Crafting cohesive, responsive layouts and crisp component systems quickly without sacrificing visual hierarchy or mobile ergonomics.",
+            pipeline: ["Design Tokens", "Utility System", "Responsive UI"],
+            projects: ["bloodchain", "overseas"],
+            tags: ["BloodChain AI", "Overseas RMS", "Mobile-First"]
+          },
+          python: {
+            name: "Python",
+            badge: "AI & Backend",
+            role: "Machine Learning, Data & API Engineering",
+            desc: "Core language for ML demand forecasting, data analytics pipelines, and scalable backend services built with FastAPI and Django.",
+            pipeline: ["Data Pipeline", "ML Models", "FastAPI / Django"],
+            projects: ["bloodchain", "overseas"],
+            tags: ["BloodChain AI", "Overseas RMS", "ML & Analytics"]
+          },
+          fastapi: {
+            name: "FastAPI",
+            badge: "High-Speed API",
+            role: "Async Python Microservices & ML Serving",
+            desc: "Exposing low-latency prediction endpoints, blood shortage alerts, and validated Pydantic workflows for real-time AI applications.",
+            pipeline: ["Client Request", "FastAPI Async", "ML Inference"],
+            projects: ["bloodchain"],
+            tags: ["BloodChain AI", "OpenAPI Docs", "Async Python"]
+          },
+          django: {
+            name: "Django",
+            badge: "Backend Platform",
+            role: "Multi-Role Enterprise Web Backends",
+            desc: "Architecting structured multi-tenant web platforms with role-based permissions, relational ORM modeling, and secure REST endpoints.",
+            pipeline: ["Auth & Roles", "Django REST", "MySQL Store"],
+            projects: ["overseas"],
+            tags: ["Overseas RMS", "RBAC & Admin", "REST APIs"]
+          },
+          nodejs: {
+            name: "Node.js",
+            badge: "Runtime & APIs",
+            role: "Event-Driven JavaScript Services",
+            desc: "Powering fast Express REST backends, real-time telemetry event loops, and full-stack JS tooling with clean async architecture.",
+            pipeline: ["Express Routes", "Async I/O", "JSON Telemetry"],
+            projects: ["vigilops", "freshverse"],
+            tags: ["VigilOps AI", "Express.js", "Event-Driven"]
+          },
+          postgresql: {
+            name: "PostgreSQL",
+            badge: "Relational DB",
+            role: "ACID Inventory & Analytics Persistence",
+            desc: "Designing normalized schemas and fast indexed queries for hospital blood inventory tracking, transfer routing, and demand history.",
+            pipeline: ["FastAPI ORM", "Indexed SQL", "PostgreSQL"],
+            projects: ["bloodchain"],
+            tags: ["BloodChain AI", "Relational Modeling", "Data Integrity"]
+          },
+          mongodb: {
+            name: "MongoDB",
+            badge: "NoSQL Data",
+            role: "Flexible Document & Event Storage",
+            desc: "Modeling dynamic application state, logs, and rapid-iteration full-stack collections alongside Node.js and Express APIs.",
+            pipeline: ["App Events", "JSON Docs", "MongoDB"],
+            projects: ["freshverse"],
+            tags: ["Document Schemas", "Rapid Prototyping", "MERN Stack"]
+          },
+          flutter: {
+            name: "Flutter",
+            badge: "Cross-Platform",
+            role: "Smooth Native Mobile Applications",
+            desc: "Building cross-platform Android and iOS interfaces paired with Firebase authentication and cloud data sync.",
+            pipeline: ["Flutter Widgets", "State Layer", "Firebase Sync"],
+            projects: ["freshverse"],
+            tags: ["Mobile Apps", "Cross-Platform", "Material UI"]
+          },
+          firebase: {
+            name: "Firebase",
+            badge: "Cloud BaaS",
+            role: "Auth, Realtime Data & Cloud Hosting",
+            desc: "Accelerating mobile and web launches with secure authentication, cloud Firestore data sync, and instant notifications.",
+            pipeline: ["Client App", "Firebase Auth", "Realtime Cloud"],
+            projects: ["freshverse"],
+            tags: ["Auth & Sync", "Flutter + Web", "Serverless"]
+          }
+        };
+
+        const EM_PROJECTS = {
+          bloodchain: {
+            name: "BloodChain AI",
+            badge: "AI & ML Platform",
+            role: "Intelligent Blood Inventory & 7-Day Demand Prediction",
+            desc: "Predicts 7-day blood group demand, detects regional shortages early, and recommends optimal hospital-to-blood-bank transfers.",
+            pipeline: ["Next.js + TW", "FastAPI + ML", "PostgreSQL"],
+            stack: ["python", "fastapi", "nextjs", "tailwind", "postgresql"],
+            tags: ["7-Day Forecasting", "Shortage Detection", "Transfer Engine"]
+          },
+          vigilops: {
+            name: "VigilOps AI",
+            badge: "Infra Telemetry",
+            role: "Digital Twin Chaos Simulation & AI Copilot",
+            desc: "Monitors CPU, memory, network throughput, and DB latency live with failure simulations, event correlation, and simulated auto-healing.",
+            pipeline: ["Live Metrics", "Digital Twin", "AI Copilot Heal"],
+            stack: ["typescript", "nodejs"],
+            tags: ["Canvas Telemetry", "Outage Simulations", "Auto-Healing"]
+          },
+          overseas: {
+            name: "Overseas Recruitment",
+            badge: "Full-Stack SaaS",
+            role: "Multi-Role Gulf Recruitment Management Platform",
+            desc: "Streamlines international hiring with dedicated Admin, Recruiter, and Candidate portals covering job posts, shortlisting, and interviews.",
+            pipeline: ["React + Tailwind", "Python + Django", "MySQL REST"],
+            stack: ["react", "tailwind", "python", "django"],
+            tags: ["3 Role Portals", "Interview Scheduling", "End-to-End Tracking"]
+          },
+          freshverse: {
+            name: "FreshVerse AI",
+            badge: "Smart Campus AI",
+            role: "Intelligent College Fresher Portal",
+            desc: "Unifies campus timetables, faculty location tracking, bus routes, and an AI assistant deployed cleanly on Vercel.",
+            pipeline: ["React Portal", "Campus Data", "AI Assistant"],
+            stack: ["react", "nodejs", "firebase", "flutter"],
+            tags: ["AI Campus Guide", "Live Bus & Faculty", "Vercel Deployed"]
+          }
+        };
 
         const animateIn = async (delay = 0) => {
           isIn = true;
@@ -2313,163 +3444,434 @@
           animateKineticIn();
         };
 
-        /** -- Kinetic Typography Loop & Drift Controls (High-FPS Optimized) */
+        /** -- Subtle Background Ribbon Motion */
         const startKineticMarquee = () => {
           stopKineticMarquee();
+          if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
-          const tracks = document.querySelectorAll(".kinetic-track");
-          const rows = document.querySelectorAll(".kinetic-row");
-
-          const prefersReducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-          if (prefersReducedMotion) return;
-
-          // 1. Continuous infinite seamless marquee on each row track
-          tracks.forEach((track) => {
-            const dir = track.getAttribute("data-direction");
-            const speed = parseFloat(track.getAttribute("data-speed")) || 22;
-
-            let tween;
-            if (dir === "left") {
-              tween = gsap.fromTo(track,
-                { xPercent: 0 },
-                { xPercent: -50, duration: speed, ease: "none", repeat: -1 }
-              );
-            } else {
-              tween = gsap.fromTo(track,
-                { xPercent: -50 },
-                { xPercent: 0, duration: speed, ease: "none", repeat: -1 }
-              );
-            }
+          document.querySelectorAll(".em-bg-track").forEach((track) => {
+            const dir = track.getAttribute("data-em-track");
+            const tween = gsap.fromTo(
+              track,
+              { xPercent: dir === "left" ? 0 : -50 },
+              { xPercent: dir === "left" ? -50 : 0, duration: 42, ease: "none", repeat: -1 }
+            );
             marqueeTweens.push(tween);
-          });
-
-          // 2. Subtle organic vertical & rotational drift per row (7 tweens total instead of 168)
-          rows.forEach((row, i) => {
-            const yOffset = i % 2 === 0 ? 10 : -10;
-            const rotOffset = i % 2 === 0 ? 0.8 : -0.8;
-            const tween = gsap.to(row, {
-              y: yOffset,
-              rotation: rotOffset,
-              duration: 3.5 + i * 0.35,
-              yoyo: true,
-              repeat: -1,
-              ease: "sine.inOut"
-            });
-            driftTweens.push(tween);
           });
         };
 
         const stopKineticMarquee = () => {
-          marqueeTweens.forEach(t => t.kill());
-          driftTweens.forEach(t => t.kill());
+          marqueeTweens.forEach((t) => t.kill());
           marqueeTweens = [];
-          driftTweens = [];
         };
 
-        /** -- Transition: OFF -> ON (High-FPS Hardware Accelerated) */
-        const animateKineticIn = () => {
-          isKineticActive = true;
+        /** -- Dock Real Hero Toggle Dead-Center Inside Reactor Socket */
+        const syncToggleToSocket = (immediate = false) => {
+          const toggleWrap = document.querySelector(".sec.hero .comp.toggle-w");
+          const toggleEl = document.querySelector(".sec.hero [data-hero='toggle']");
+          const slot = document.getElementById("em-toggle-slot");
+          if (!toggleWrap || !toggleEl || !slot) return;
 
-          // Play any video in the kinetic stage
-          const vids = document.querySelectorAll(".k-accent-video");
-          vids.forEach(v => {
-            try { v.play(); } catch (e) { }
+          const curX = Number(gsap.getProperty(toggleWrap, "x")) || 0;
+          const curY = Number(gsap.getProperty(toggleWrap, "y")) || 0;
+          const curScale = Number(gsap.getProperty(toggleWrap, "scale")) || 1;
+
+          const slotCard = slot.closest(".em-anim-item");
+          const slotCardY = slotCard ? (Number(gsap.getProperty(slotCard, "y")) || 0) : 0;
+
+          const slotRect = slot.getBoundingClientRect();
+          const elRect = toggleEl.getBoundingClientRect();
+          if (!slotRect.width || !elRect.width) return;
+
+          const baseW = elRect.width / curScale;
+          const baseH = elRect.height / curScale;
+          const restCenterX = (elRect.left + elRect.width / 2) - curX;
+          const restCenterY = (elRect.top + elRect.height / 2) - curY;
+
+          const targetX = (slotRect.left + slotRect.width / 2) - restCenterX;
+          const targetY = (slotRect.top + slotRect.height / 2 - slotCardY) - restCenterY;
+          const scaleByW = (slotRect.width * 0.72) / baseW;
+          const scaleByH = (slotRect.height * 0.68) / baseH;
+          const targetScale = Math.min(0.64, Math.max(0.4, Math.min(scaleByW, scaleByH)));
+
+          if (immediate) {
+            gsap.set(toggleWrap, { x: targetX, y: targetY, scale: targetScale });
+          } else {
+            gsap.to(toggleWrap, {
+              x: targetX,
+              y: targetY,
+              scale: targetScale,
+              duration: 0.58,
+              ease: "expo.out",
+              overwrite: "auto"
+            });
+          }
+        };
+
+        /** -- Sync Mobile/Tablet Fixed Scroll Lock & Lenis Bypass */
+        const syncMobileScrollLock = () => {
+          const stage = document.querySelector("[data-hero='kinetic-stage']");
+          const isMobileOverlay = isKineticActive && window.innerWidth <= 1040;
+          const needsStageScroll = isKineticActive && (
+            isMobileOverlay ||
+            (stage && stage.scrollHeight > stage.clientHeight + 4)
+          );
+
+          document.documentElement.classList.toggle("em-scroll-lock", isMobileOverlay);
+
+          if (stage) {
+            if (needsStageScroll) {
+              stage.setAttribute("data-lenis-prevent", "");
+              stage.setAttribute("data-lenis-prevent-wheel", "");
+              stage.setAttribute("data-lenis-prevent-touch", "");
+            } else {
+              stage.removeAttribute("data-lenis-prevent");
+              stage.removeAttribute("data-lenis-prevent-wheel");
+              stage.removeAttribute("data-lenis-prevent-touch");
+            }
+          }
+
+          if (window.lenis) {
+            if (isMobileOverlay && typeof window.lenis.stop === "function") window.lenis.stop();
+            else if (!isMobileOverlay && typeof window.lenis.start === "function") window.lenis.start();
+          }
+        };
+
+        /** -- Live Inspector & Stack Dependency Tracer */
+        const initEngineerModeInteractions = () => {
+          if (emInitialized) return;
+          emInitialized = true;
+
+          // Merge live projects hydrated from data/portfolio-data.json
+          if (window.__EM_PROJECTS_OVERRIDE__ && typeof window.__EM_PROJECTS_OVERRIDE__ === "object") {
+            Object.keys(EM_PROJECTS).forEach((k) => delete EM_PROJECTS[k]);
+            Object.assign(EM_PROJECTS, window.__EM_PROJECTS_OVERRIDE__);
+            Object.keys(EM_TECH).forEach((tk) => {
+              EM_TECH[tk].projects = Object.entries(EM_PROJECTS)
+                .filter(([, p]) => Array.isArray(p.stack) && p.stack.includes(tk))
+                .map(([pid]) => pid);
+            });
+          }
+
+          const stage = document.querySelector("[data-hero='kinetic-stage']");
+          const techPills = [...document.querySelectorAll(".em-tech-pill")];
+          const projCards = [...document.querySelectorAll(".em-proj-card")];
+          const filterBtns = [...document.querySelectorAll(".em-filter-btn")];
+          const countEl = document.getElementById("em-stack-count");
+
+          const inspKicker = document.getElementById("em-insp-kicker");
+          const inspBadge = document.getElementById("em-insp-badge");
+          const inspTitle = document.getElementById("em-insp-title");
+          const inspRole = document.getElementById("em-insp-role");
+          const inspDesc = document.getElementById("em-insp-desc");
+          const inspPipe = document.getElementById("em-insp-pipeline");
+          const inspTags = document.getElementById("em-insp-tags");
+
+          let activeFilter = "all";
+
+          const renderInspector = (kicker, data) => {
+            if (!data || !inspTitle) return;
+            inspKicker.textContent = kicker;
+            inspBadge.textContent = data.badge;
+            inspTitle.textContent = data.name;
+            inspRole.textContent = data.role;
+            inspDesc.textContent = data.desc;
+            inspPipe.innerHTML = data.pipeline
+              .map((step, idx) =>
+                `<span class="em-pipe-node">${step}</span>` +
+                (idx < data.pipeline.length - 1 ? `<span class="em-pipe-arrow">→</span>` : "")
+              )
+              .join("");
+            inspTags.innerHTML = data.tags
+              .map((tag) => `<span class="em-insp-tag">${tag}</span>`)
+              .join("");
+          };
+
+          const selectTech = (techKey) => {
+            const data = EM_TECH[techKey];
+            if (!data) return;
+
+            techPills.forEach((p) => {
+              const isMatch = p.dataset.tech === techKey;
+              const cats = (p.dataset.cats || "").split(" ");
+              const inFilter = activeFilter === "all" || cats.includes(activeFilter);
+              p.classList.toggle("is-selected", isMatch);
+              p.classList.remove("is-traced");
+              p.classList.toggle("is-dimmed", !inFilter);
+            });
+
+            projCards.forEach((c) => {
+              c.classList.remove("is-active");
+              c.classList.toggle("is-related", data.projects.includes(c.dataset.project));
+            });
+
+            renderInspector("Stack Inspector", data);
+          };
+
+          const traceProject = (projKey) => {
+            const data = EM_PROJECTS[projKey];
+            if (!data) return;
+
+            projCards.forEach((c) => {
+              c.classList.remove("is-related");
+              c.classList.toggle("is-active", c.dataset.project === projKey);
+            });
+
+            techPills.forEach((p) => {
+              const used = data.stack.includes(p.dataset.tech);
+              p.classList.remove("is-selected");
+              p.classList.toggle("is-traced", used);
+              p.classList.toggle("is-dimmed", !used);
+            });
+
+            renderInspector("Project Blueprint", data);
+          };
+
+          const applyFilter = (filterKey) => {
+            activeFilter = filterKey;
+            filterBtns.forEach((btn) => {
+              const on = btn.dataset.emFilter === filterKey;
+              btn.classList.toggle("is-active", on);
+              btn.setAttribute("aria-selected", on ? "true" : "false");
+            });
+
+            let matched = 0;
+            let firstTech = null;
+            techPills.forEach((p) => {
+              const cats = (p.dataset.cats || "").split(" ");
+              const show = filterKey === "all" || cats.includes(filterKey);
+              p.classList.remove("is-traced", "is-selected");
+              p.classList.toggle("is-dimmed", !show);
+              if (show) {
+                matched++;
+                if (!firstTech) firstTech = p.dataset.tech;
+              }
+            });
+
+            if (countEl) {
+              countEl.textContent = `${matched} ${matched === 1 ? "Technology" : "Technologies"}`;
+            }
+            if (firstTech) selectTech(firstTech);
+          };
+
+          techPills.forEach((pill) => {
+            pill.addEventListener("mouseenter", () => selectTech(pill.dataset.tech));
+            pill.addEventListener("click", () => selectTech(pill.dataset.tech));
           });
 
-          const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+          projCards.forEach((card) => {
+            card.addEventListener("mouseenter", () => traceProject(card.dataset.project));
+            card.addEventListener("click", () => traceProject(card.dataset.project));
+          });
 
-          // Smoothly animate out navigation bars
+          filterBtns.forEach((btn) => {
+            btn.addEventListener("click", () => applyFilter(btn.dataset.emFilter));
+          });
+
+          // Cursor-tracked subtle ambient glow
+          if (stage) {
+            stage.addEventListener("mousemove", (e) => {
+              if (!isKineticActive) return;
+              const rect = stage.getBoundingClientRect();
+              const x = ((e.clientX - rect.left) / rect.width) * 100;
+              const y = ((e.clientY - rect.top) / rect.height) * 100;
+              stage.style.setProperty("--mx", `${x.toFixed(1)}%`);
+              stage.style.setProperty("--my", `${y.toFixed(1)}%`);
+            });
+          }
+
+          // Quick jump links: exit Engineer Mode gracefully and scroll to target section
+          document.querySelectorAll("[data-em-jump]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              const targetSel = btn.getAttribute("data-em-jump");
+              const input = document.querySelector("[data-hero='toggle'] input");
+              if (input && input.checked) {
+                input.checked = false;
+                animateKineticOut();
+              }
+              const targetEl = document.querySelector(targetSel);
+              if (targetEl) {
+                setTimeout(() => {
+                  targetEl.scrollIntoView({ behavior: "smooth", block: "start" });
+                }, 260);
+              }
+            });
+          });
+
+          // Escape key exits Engineer Mode
+          window.addEventListener("keydown", (e) => {
+            if (e.key === "Escape" && isKineticActive) {
+              const input = document.querySelector("[data-hero='toggle'] input");
+              if (input && input.checked) {
+                input.checked = false;
+                animateKineticOut();
+              }
+            }
+          });
+
+          // Keep toggle aligned inside the reactor ring on viewport resize or mobile sheet scroll
+          if (stage) {
+            stage.addEventListener("scroll", () => {
+              if (isKineticActive && window.innerWidth <= 1040) {
+                syncToggleToSocket(true);
+              }
+            }, { passive: true });
+          }
+
+          window.addEventListener("resize", () => {
+            if (isKineticActive) {
+              syncMobileScrollLock();
+              requestAnimationFrame(() => syncToggleToSocket(true));
+            }
+          });
+        };
+
+        /** -- Transition: OFF -> ON (Engineer Mode Bento Reveal) */
+        const animateKineticIn = () => {
+          isKineticActive = true;
+          initEngineerModeInteractions();
+
+          if (activeHeroTl) activeHeroTl.kill();
+
+          const heroSec = document.querySelector(".sec.hero");
+          const stage = document.querySelector(".kinetic-hero-stage");
+          if (heroSec) heroSec.classList.add("is-engineer-mode");
+          if (stage) {
+            stage.classList.add("is-active");
+            stage.setAttribute("aria-hidden", "false");
+            stage.scrollTop = 0;
+          }
+
+          syncMobileScrollLock();
+
+          const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+          activeHeroTl = tl;
+
+          // Smoothly animate out navigation bar
           tl.to(".nav-w", {
             autoAlpha: 0,
-            y: -40,
-            duration: 0.35,
+            y: -36,
+            duration: 0.32,
             ease: "power2.inOut"
           }, 0);
 
-          // Step 1: Smoothly transition out existing headline, description, and CTA
+          // Animate out headline and subtext
           tl.to(titleSplit ? titleSplit.flat().filter(Boolean) : "[data-hero='title']", {
-            yPercent: 120,
-            duration: 0.45,
-            stagger: 0.008,
+            yPercent: 115,
+            duration: 0.4,
+            stagger: 0.006,
             ease: "power3.in"
           }, 0);
 
           tl.to("[data-hero='par'], [data-hero='alpha'], .hero-btn-w", {
             autoAlpha: 0,
-            y: 30,
-            duration: 0.35,
+            y: 24,
+            duration: 0.3,
             ease: "power2.in"
           }, 0);
 
-          // Step 2: Fade in black backdrop and stage
-          tl.set(".kinetic-hero-stage", { visibility: "visible", autoAlpha: 1 }, 0.08);
-          tl.to(".kinetic-hero-backdrop", { autoAlpha: 1, duration: 0.38 }, 0.08);
+          // Reveal obsidian backdrop & bento stage
+          tl.set(".kinetic-hero-stage", { visibility: "visible", autoAlpha: 1 }, 0.06);
+          tl.to(".kinetic-hero-backdrop", { autoAlpha: 1, duration: 0.38 }, 0.06);
 
-          // Step 3: Snappy, lightweight row entrance (360px travel distance)
-          tl.fromTo(".kinetic-row", {
-            x: (i) => (i % 2 === 0 ? -360 : 360),
+          // Choreographed bento card entrance
+          tl.fromTo(".em-anim-item", {
+            y: 26,
             autoAlpha: 0,
-            scale: 0.96
+            scale: 0.97
           }, {
-            x: 0,
+            y: 0,
             autoAlpha: 1,
             scale: 1,
-            duration: 0.65,
-            stagger: 0.045,
-            ease: "power3.out",
+            duration: 0.56,
+            stagger: 0.055,
+            ease: "expo.out",
+            onStart: () => {
+              requestAnimationFrame(() => syncToggleToSocket(false));
+            },
             onComplete: () => {
               if (isKineticActive) {
+                gsap.set(".em-anim-item", { clearProps: "transform" });
+                syncMobileScrollLock();
+                syncToggleToSocket(true);
                 startKineticMarquee();
               }
             }
-          }, 0.12);
+          }, 0.14);
         };
 
-        /** -- Transition: ON -> OFF (Restore Original Hero Content) */
+        /** -- Transition: ON -> OFF (Restore Editorial Hero) */
         const animateKineticOut = () => {
           isKineticActive = false;
           stopKineticMarquee();
 
-          const tl = gsap.timeline({ defaults: { ease: "power3.inOut" } });
+          if (activeHeroTl) activeHeroTl.kill();
 
-          // Fly rows out
-          tl.to(".kinetic-row", {
-            x: (i) => (i % 2 === 0 ? -360 : 360),
+          syncMobileScrollLock();
+
+          const heroSec = document.querySelector(".sec.hero");
+          const stage = document.querySelector(".kinetic-hero-stage");
+          const toggleWrap = document.querySelector(".sec.hero .comp.toggle-w");
+
+          if (heroSec) heroSec.classList.remove("is-engineer-mode");
+          if (stage) {
+            stage.classList.remove("is-active");
+            stage.setAttribute("aria-hidden", "true");
+          }
+
+          const tl = gsap.timeline({ defaults: { ease: "power3.inOut" } });
+          activeHeroTl = tl;
+
+          // Return toggle cleanly to hero center
+          if (toggleWrap) {
+            tl.to(toggleWrap, {
+              x: 0,
+              y: 0,
+              scale: 1,
+              duration: 0.52,
+              ease: "expo.out"
+            }, 0);
+          }
+
+          // Animate out bento cards
+          tl.to(".em-anim-item", {
+            y: 18,
             autoAlpha: 0,
-            duration: 0.4,
+            scale: 0.97,
+            duration: 0.28,
             stagger: 0.025,
             ease: "power2.in"
           }, 0);
 
-          tl.to(".kinetic-hero-backdrop", { autoAlpha: 0, duration: 0.32 }, 0.1);
+          tl.to(".kinetic-hero-backdrop", { autoAlpha: 0, duration: 0.3 }, 0.08);
           tl.set(".kinetic-hero-stage", { visibility: "hidden", autoAlpha: 0 });
 
-          // Smoothly restore navigation bars
+          // Smoothly restore navigation bar
           tl.to(".nav-w", {
             autoAlpha: 1,
             y: 0,
-            duration: 0.4,
+            duration: 0.38,
             ease: "power2.out"
-          }, 0.18);
+          }, 0.16);
 
           // Restore headline text
           tl.to(titleSplit ? titleSplit.flat().filter(Boolean) : "[data-hero='title']", {
             yPercent: 0,
-            duration: 0.6,
+            duration: 0.58,
             ease: "expo.out",
             stagger: {
               each: 0.008,
               from: "end"
             }
-          }, 0.18);
+          }, 0.16);
 
           tl.to("[data-hero='par'], [data-hero='alpha'], .hero-btn-w", {
             autoAlpha: 1,
             y: 0,
-            duration: 0.45,
+            duration: 0.42,
             ease: "expo.out",
             stagger: 0.04
-          }, 0.22);
+          }, 0.2);
         };
 
         /** -- Scribble Animation */
@@ -5888,6 +7290,7 @@ Email: vsbuvaneshraj06@gmail.com | GitHub: github.com/buvanesh080606`;
   <script
     type="text/javascript">gsap.registerPlugin(SplitText, ScrollTrigger, ScrollSmoother, Flip, ScrollToPlugin, InertiaPlugin, ScrambleTextPlugin, Observer, Draggable, MotionPathPlugin, MotionPathHelper); ScrollTrigger.config({ ignoreMobileResize: true });</script>
   <script src="./Gsap X Webflow_files/lenis.min.js"></script>
+  <script src="./assets/portfolio-sync.js"></script>
   <script>
     {
       let lenis;
@@ -5932,14 +7335,12 @@ Email: vsbuvaneshraj06@gmail.com | GitHub: github.com/buvanesh080606`;
           );
         };
 
-        // Check if fonts are already loaded
-        if (document.fonts.status === "loaded") {
+        // Wait for both fonts and live portfolio-data.json hydration before initializing GSAP SplitText & Flip
+        const fontsReady = document.fonts.status === "loaded" ? Promise.resolve() : document.fonts.ready;
+        const dataReady = window.__portfolioSyncReady || Promise.resolve();
+        Promise.all([fontsReady, dataReady]).then(() => {
           sendGsapEvent();
-        } else {
-          document.fonts.ready.then(() => {
-            sendGsapEvent();
-          });
-        }
+        });
 
         /** We need specific handling because the
          * grid/list changes the scroll height of the whole container

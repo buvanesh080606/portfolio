@@ -2,3 +2,10 @@
 Thumbs.db
 *.pyc
 __pycache__/
+
+# Private local Admin CMS (never pushed to GitHub / never deployed publicly)
+admin.html
+server.py
+adminport-deploy/
+data/admin-config.json
+data/portfolio-data.backup.json
