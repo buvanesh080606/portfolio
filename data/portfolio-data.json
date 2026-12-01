@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "updatedAt": "2026-12-01T04:44:23Z"
+    "updatedAt": "2026-12-01T05:44:59.783Z"
   },
   "hero": {
     "brandName": "V. S. BUVANESH RAJ",
@@ -128,7 +128,7 @@
         "DOM API",
         "Web Audio API"
       ],
-      "githubUrl": "https://github.com/buvanesh080606",
+      "githubUrl": "https://github.com/buvanesh080606/VigilOPs",
       "buttonLabel": "View GitHub",
       "gradient": "linear-gradient(135deg, #064e3b 0%, #0284c7 100%)",
       "textColor": "#ffffff",
@@ -143,12 +143,17 @@
       ],
       "stackKeys": [
         "typescript",
-        "nodejs"
+        "nodejs",
+        "react",
+        "tailwind",
+        "fastapi",
+        "python",
+        "postgresql"
       ],
       "emTags": [
-        "Canvas Telemetry",
-        "Outage Simulations",
-        "Auto-Healing"
+        "HTML5",
+        "CSS3",
+        "JavaScript"
       ]
     },
     {
