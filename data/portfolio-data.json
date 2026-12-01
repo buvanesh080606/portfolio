@@ -1,0 +1,253 @@
+{
+  "meta": {
+    "version": 1,
+    "updatedAt": "2026-12-01T04:44:23Z"
+  },
+  "hero": {
+    "brandName": "V. S. BUVANESH RAJ",
+    "roleBadge": "AI/ML & FULL STACK",
+    "headlineLine1": "Crafting Resilient",
+    "headlineLine2": "AI & Web Software.",
+    "subtext": "Full-stack developer and AI/ML engineer building production systems, clean APIs, and refined interfaces from idea to launch.",
+    "eduLine": "B.E. CSE (AI & ML) • 2024–2028",
+    "certsBadge": "7 Certs",
+    "stats": [
+      {
+        "value": "5+",
+        "label": "Apps",
+        "accent": "lime"
+      },
+      {
+        "value": "6",
+        "label": "Internships",
+        "accent": "blue"
+      },
+      {
+        "value": "3",
+        "label": "Awards",
+        "accent": "yellow"
+      }
+    ]
+  },
+  "projects": [
+    {
+      "id": "freshverse",
+      "title": "FreshVerse AI",
+      "shortTitle": "FreshVerse AI",
+      "subtitle": "Intelligent Fresher Portal",
+      "category": "Web Application",
+      "emType": "AI Portal",
+      "description": "Intelligent college portal featuring timetable management, faculty location tracking, campus bus routes, and an integrated AI-powered campus assistant deployed on Vercel.",
+      "emSummary": "Smart campus portal combining timetables, faculty tracking, bus routes, and an AI assistant.",
+      "tags": [
+        "React.js",
+        "JavaScript",
+        "AI Integration",
+        "Vercel"
+      ],
+      "githubUrl": "https://github.com/buvanesh080606/Fresh_verse",
+      "buttonLabel": "View GitHub",
+      "gradient": "linear-gradient(135deg, #0b132b 0%, #1d4ed8 100%)",
+      "textColor": "#ffffff",
+      "titleColor": "#ffe600",
+      "numBg": "#ffe600",
+      "numColor": "#080808",
+      "featuredInEngineerMode": true,
+      "pipeline": [
+        "React Portal",
+        "Campus Data",
+        "AI Assistant"
+      ],
+      "stackKeys": [
+        "react",
+        "nodejs",
+        "firebase",
+        "flutter"
+      ],
+      "emTags": [
+        "AI Campus Guide",
+        "Live Bus & Faculty",
+        "Vercel Deployed"
+      ]
+    },
+    {
+      "id": "ocean3d",
+      "title": "Ocean3D",
+      "shortTitle": "Ocean3D",
+      "subtitle": "OceanTwin 3D — Ocean Model & ML Bias Correction Platform",
+      "category": "3D Digital Twin • AI",
+      "emType": "3D AI Twin",
+      "description": "3D oceanographic Digital Twin featuring 2,000 animated 60 FPS ocean current streamlines, 3D Sea Surface Temperature heatmaps, XGBoost ML bias correction, and Groq LLM physics insights.",
+      "emSummary": "3D oceanographic Digital Twin with 60 FPS streamlines, XGBoost bias correction, and Groq LLM.",
+      "tags": [
+        "Next.js",
+        "CesiumJS",
+        "FastAPI",
+        "Python",
+        "XGBoost",
+        "Groq AI"
+      ],
+      "githubUrl": "https://github.com/buvanesh080606/Ocean-3D",
+      "buttonLabel": "View GitHub",
+      "gradient": "linear-gradient(135deg, #031926 0%, #0077b6 55%, #00b4d8 100%)",
+      "textColor": "#ffffff",
+      "titleColor": "#ffe600",
+      "numBg": "#ffe600",
+      "numColor": "#080808",
+      "featuredInEngineerMode": false,
+      "pipeline": [
+        "Next.js + Cesium",
+        "FastAPI + XGBoost",
+        "Groq LLM"
+      ],
+      "stackKeys": [
+        "nextjs",
+        "python",
+        "fastapi"
+      ],
+      "emTags": [
+        "3D Ocean Twin",
+        "XGBoost ML",
+        "Groq Physics AI"
+      ]
+    },
+    {
+      "id": "vigilops",
+      "title": "VigilOps AI",
+      "shortTitle": "VigilOps AI",
+      "subtitle": "Intelligent Infrastructure Management",
+      "category": "Web Application",
+      "emType": "Infra Ops",
+      "description": "Interactive server telemetry dashboard with Digital Twin outage & traffic-surge simulations, AI Copilot diagnostics, predictive analytics, and simulated auto-healing workflows.",
+      "emSummary": "Real-time server telemetry, Digital Twin outage simulations, and AI Copilot auto-healing.",
+      "tags": [
+        "HTML5",
+        "CSS3",
+        "JavaScript",
+        "HTML Canvas",
+        "DOM API",
+        "Web Audio API"
+      ],
+      "githubUrl": "https://github.com/buvanesh080606",
+      "buttonLabel": "View GitHub",
+      "gradient": "linear-gradient(135deg, #064e3b 0%, #0284c7 100%)",
+      "textColor": "#ffffff",
+      "titleColor": "#ffe600",
+      "numBg": "#ffe600",
+      "numColor": "#080808",
+      "featuredInEngineerMode": true,
+      "pipeline": [
+        "Live Metrics",
+        "Digital Twin",
+        "AI Copilot Heal"
+      ],
+      "stackKeys": [
+        "typescript",
+        "nodejs"
+      ],
+      "emTags": [
+        "Canvas Telemetry",
+        "Outage Simulations",
+        "Auto-Healing"
+      ]
+    },
+    {
+      "id": "bloodchain",
+      "title": "BloodChain AI",
+      "shortTitle": "BloodChain AI",
+      "subtitle": "Intelligent Blood Management System",
+      "category": "AI & ML Application",
+      "emType": "AI & ML",
+      "description": "AI-powered platform for blood inventory management, 7-day demand prediction, shortage detection, blood-group monitoring, and smart hospital/blood bank transfer recommendations.",
+      "emSummary": "7-day blood demand forecasting, shortage alerts, and inter-hospital transfer optimization.",
+      "tags": [
+        "Python",
+        "FastAPI",
+        "Next.js",
+        "Tailwind CSS",
+        "Machine Learning",
+        "PostgreSQL"
+      ],
+      "githubUrl": "https://github.com/buvanesh080606",
+      "buttonLabel": "View GitHub",
+      "gradient": "linear-gradient(135deg, #ff5575 0%, #9f1239 100%)",
+      "textColor": "#ffffff",
+      "titleColor": "#ffe600",
+      "numBg": "#ffe600",
+      "numColor": "#080808",
+      "featuredInEngineerMode": true,
+      "pipeline": [
+        "Next.js + TW",
+        "FastAPI + ML",
+        "PostgreSQL"
+      ],
+      "stackKeys": [
+        "python",
+        "fastapi",
+        "nextjs",
+        "tailwind",
+        "postgresql"
+      ],
+      "emTags": [
+        "7-Day Forecasting",
+        "Shortage Detection",
+        "Transfer Engine"
+      ]
+    }
+  ],
+  "services": [
+    {
+      "id": 1,
+      "title": "Full-Stack Web Apps",
+      "description": "Scalable end-to-end applications powered by React.js, Next.js, Vite, Django, FastAPI, PostgreSQL, and MySQL."
+    },
+    {
+      "id": 2,
+      "title": "AI & ML Systems",
+      "description": "Demand forecasting, AI copilot diagnostics, intelligent campus assistants, and data analytics pipelines."
+    },
+    {
+      "id": 3,
+      "title": "Secure Backend & APIs",
+      "description": "Django, FastAPI & REST APIs with role-based modules, JWT security, PostgreSQL, and MySQL architecture."
+    },
+    {
+      "id": 4,
+      "title": "Interactive Dashboards",
+      "description": "Real-time telemetry UI, HTML Canvas Digital Twin simulations, Tailwind CSS, and smooth GSAP motion."
+    },
+    {
+      "id": 5,
+      "title": "Flutter & Firebase Apps",
+      "description": "Cross-platform mobile and web applications with Firebase, Cloud Firestore, and Vercel deployments."
+    }
+  ],
+  "awards": [
+    {
+      "id": "qrush",
+      "icon": "🏆",
+      "title": "QRUSH Technical Competition",
+      "badge": "1st Prize"
+    },
+    {
+      "id": "draigonx",
+      "icon": "🏆",
+      "title": "DRAIGONX-2026 IntelliQuest",
+      "badge": "1st Prize"
+    },
+    {
+      "id": "qubeit",
+      "icon": "🥈",
+      "title": "QUBEIT'26 Pitching Event",
+      "badge": "2nd Prize"
+    }
+  ],
+  "contact": {
+    "email": "vsbuvaneshraj06@gmail.com",
+    "phone": "+91 9786641104",
+    "linkedinLabel": "/in/buvanesh-raj-2a1944301",
+    "linkedinUrl": "https://linkedin.com/in/buvanesh-raj-2a1944301",
+    "githubLabel": "/buvanesh080606",
+    "githubUrl": "https://github.com/buvanesh080606"
+  }
+}
