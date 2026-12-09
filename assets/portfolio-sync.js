@@ -213,6 +213,18 @@
       if (c.linkedinUrl || c.linkedinLabel) setCard(socialCards[2], safeHref(c.linkedinUrl), c.linkedinLabel);
       if (c.githubUrl || c.githubLabel) setCard(socialCards[3], safeHref(c.githubUrl), c.githubLabel);
     }
+
+    // 7. Dynamic Resume PDF Download Links (cache-busted whenever admin uploads a new resume)
+    const resume = data.resume || {};
+    const baseHref = safeHref(resume.filePath || "./assets/V_S_Buvanesh_Raj_Resume.pdf", "./assets/V_S_Buvanesh_Raj_Resume.pdf");
+    const ver = resume.updatedAt ? encodeURIComponent(resume.updatedAt) : "";
+    const resumeHref = ver ? `${baseHref}${baseHref.includes("?") ? "&" : "?"}v=${ver}` : baseHref;
+    const downloadName = String(resume.fileName || "V_S_Buvanesh_Raj_Resume.pdf").trim() || "V_S_Buvanesh_Raj_Resume.pdf";
+
+    document.querySelectorAll("[data-resume-download], a[download][href*='Resume.pdf']").forEach((link) => {
+      link.setAttribute("href", resumeHref);
+      link.setAttribute("download", downloadName);
+    });
   };
 
   window.__portfolioSyncReady = loadPortfolioData().then((data) => {
