@@ -214,11 +214,22 @@
     /* Toggle track and ball styling with spring physics & shadow */
     .toggle-slider {
       cursor: pointer;
-      transition: background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.35s ease !important;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      transition: background-color 0.24s ease, border-color 0.24s ease !important;
+    }
+
+    .toggle-w,
+    .em-filter-btn,
+    .em-tech-pill,
+    .em-proj-card,
+    .em-action-btn {
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
     }
 
     .toggle-ball {
-      transition: transform 0.38s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.25s ease, box-shadow 0.35s ease !important;
+      transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease !important;
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.25);
       will-change: transform;
     }
@@ -1018,6 +1029,48 @@
         display: contents;
       }
 
+      .em-topbar {
+        order: -2;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 14px;
+        background: rgba(15, 17, 23, 0.96);
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+      }
+
+      /* Disable continuous mobile GPU repaints on decorative glow animations */
+      .em-pulse-dot,
+      .em-reactor-ring {
+        animation: none !important;
+      }
+
+      /* Native CSS sizing for docked toggle inside #em-toggle-slot (zero JS scroll reflow) */
+      .em-toggle-socket [data-hero="toggle"] {
+        width: 96px !important;
+        height: 52px !important;
+        margin: 0 !important;
+        top: 0 !important;
+        position: relative !important;
+        z-index: 2 !important;
+        transform: none !important;
+      }
+
+      .em-toggle-socket .toggle-slider {
+        border-width: 3px !important;
+        padding: 3px !important;
+        align-items: center !important;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.55) !important;
+      }
+
+      .em-toggle-socket .toggle-ball {
+        height: 100% !important;
+        width: auto !important;
+        aspect-ratio: 1 / 1 !important;
+        box-shadow: 0 0 10px rgba(0, 240, 42, 0.65) !important;
+      }
+
       .em-core-card {
         order: -3;
         position: sticky !important;
@@ -1030,12 +1083,10 @@
         gap: 14px;
         text-align: left;
         border-radius: 16px;
-        background:
-          radial-gradient(circle at 85% 50%, rgba(0, 240, 42, 0.14), transparent 55%),
-          rgba(9, 13, 13, 0.98);
-        backdrop-filter: blur(18px);
-        -webkit-backdrop-filter: blur(18px);
-        box-shadow: 0 -14px 0 #07080b, 0 12px 28px rgba(0, 0, 0, 0.78), inset 0 1px 0 rgba(0, 240, 42, 0.24);
+        background: #0a0e0e;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+        box-shadow: 0 -14px 0 #07080b, 0 10px 20px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(0, 240, 42, 0.24);
       }
 
       .em-core-head {
@@ -1098,6 +1149,11 @@
       .em-toggle-socket {
         width: 112px;
         height: 58px;
+      }
+
+      .em-toggle-socket [data-hero="toggle"] {
+        width: 78px !important;
+        height: 42px !important;
       }
 
       .em-topbar {
@@ -2944,7 +3000,7 @@
           <span class="nav-role-badge"
             style="font-family:'Worksans',sans-serif; font-size:10px; font-weight:600; padding:3px 8px; border-radius:99px; background:rgba(16,205,0,0.18); border:1px solid rgba(16,205,0,0.35); color:#10CD00; letter-spacing:0.06em; text-transform:uppercase;">AI/ML &amp; FULL STACK</span>
         </a>
-        <a href="./assets/V_S_Buvanesh_Raj_Resume.pdf" download="V_S_Buvanesh_Raj_Resume.pdf"
+        <a href="./assets/V_S_Buvanesh_Raj_Resume.pdf" download="V_S_Buvanesh_Raj_Resume.pdf" data-resume-download
           style="text-decoration:none; font-family:'Worksans',sans-serif; font-size:11px; font-weight:800; padding:5px 12px; border-radius:99px; background:#ffe600; border:2px solid #080808; box-shadow:2.5px 2.5px 0 #080808; color:#080808; letter-spacing:0.05em; text-transform:uppercase; display:inline-flex; align-items:center; gap:5px;">
           <span>Resume</span>
           <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -3465,10 +3521,36 @@
           marqueeTweens = [];
         };
 
-        /** -- Dock Real Hero Toggle Dead-Center Inside Reactor Socket */
-        const syncToggleToSocket = (immediate = false) => {
+        const isCompactViewport = () => window.innerWidth <= 1040;
+
+        /** -- Native DOM Docking for Compact/Mobile Viewports (zero scroll reflow, 120 FPS sticky) */
+        const dockToggleNative = (intoSlot) => {
           const toggleWrap = document.querySelector(".sec.hero .comp.toggle-w");
-          const toggleEl = document.querySelector(".sec.hero [data-hero='toggle']");
+          const toggleEl = document.querySelector("[data-hero='toggle']");
+          const slot = document.getElementById("em-toggle-slot");
+          if (!toggleWrap || !toggleEl || !slot) return;
+
+          if (intoSlot) {
+            if (toggleEl.parentElement !== slot) {
+              gsap.set([toggleWrap, toggleEl], { clearProps: "transform,x,y,scale" });
+              slot.appendChild(toggleEl);
+            }
+          } else if (toggleEl.parentElement !== toggleWrap) {
+            toggleWrap.appendChild(toggleEl);
+            gsap.set(toggleEl, { clearProps: "transform,x,y,scale" });
+          }
+        };
+
+        /** -- Dock Real Hero Toggle Dead-Center Inside Reactor Socket (Desktop) */
+        const syncToggleToSocket = (immediate = false) => {
+          if (isCompactViewport()) {
+            dockToggleNative(true);
+            return;
+          }
+          dockToggleNative(false);
+
+          const toggleWrap = document.querySelector(".sec.hero .comp.toggle-w");
+          const toggleEl = document.querySelector("[data-hero='toggle']");
           const slot = document.getElementById("em-toggle-slot");
           if (!toggleWrap || !toggleEl || !slot) return;
 
@@ -3709,19 +3791,15 @@
             }
           });
 
-          // Keep toggle aligned inside the reactor ring on viewport resize or mobile sheet scroll
-          if (stage) {
-            stage.addEventListener("scroll", () => {
-              if (isKineticActive && window.innerWidth <= 1040) {
-                syncToggleToSocket(true);
-              }
-            }, { passive: true });
-          }
-
+          // Keep toggle aligned on viewport resize (zero scroll listener needed on mobile!)
           window.addEventListener("resize", () => {
             if (isKineticActive) {
               syncMobileScrollLock();
-              requestAnimationFrame(() => syncToggleToSocket(true));
+              if (isCompactViewport()) {
+                dockToggleNative(true);
+              } else {
+                requestAnimationFrame(() => syncToggleToSocket(true));
+              }
             }
           });
         };
@@ -3732,6 +3810,7 @@
           initEngineerModeInteractions();
 
           if (activeHeroTl) activeHeroTl.kill();
+          gsap.killTweensOf([".kinetic-hero-stage", ".kinetic-hero-backdrop", ".em-anim-item", ".nav-w"]);
 
           const heroSec = document.querySelector(".sec.hero");
           const stage = document.querySelector(".kinetic-hero-stage");
@@ -3744,6 +3823,20 @@
 
           syncMobileScrollLock();
 
+          // Fast, zero-lag mobile/tablet path: no SplitText char tweens, no card scale, native sticky toggle
+          if (isCompactViewport()) {
+            dockToggleNative(true);
+            gsap.set(".em-anim-item", { autoAlpha: 1, y: 0, scale: 1, clearProps: "transform" });
+            gsap.set(".nav-w", { autoAlpha: 0 });
+            const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+            activeHeroTl = tl;
+            tl.set(".kinetic-hero-stage", { visibility: "visible" }, 0);
+            tl.fromTo(".kinetic-hero-backdrop", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.18 }, 0);
+            tl.fromTo(".kinetic-hero-stage", { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.22 }, 0);
+            return;
+          }
+
+          dockToggleNative(false);
           const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
           activeHeroTl = tl;
 
@@ -3806,6 +3899,7 @@
           stopKineticMarquee();
 
           if (activeHeroTl) activeHeroTl.kill();
+          gsap.killTweensOf([".kinetic-hero-stage", ".kinetic-hero-backdrop", ".em-anim-item", ".nav-w"]);
 
           syncMobileScrollLock();
 
@@ -3817,6 +3911,22 @@
           if (stage) {
             stage.classList.remove("is-active");
             stage.setAttribute("aria-hidden", "true");
+          }
+
+          // Fast, zero-lag mobile/tablet exit path
+          if (isCompactViewport() || (document.querySelector("[data-hero='toggle']")?.parentElement !== toggleWrap)) {
+            dockToggleNative(false);
+            if (toggleWrap) gsap.set(toggleWrap, { clearProps: "transform,x,y,scale" });
+            gsap.set(titleSplit ? titleSplit.flat().filter(Boolean) : "[data-hero='title']", { yPercent: 0 });
+            gsap.set("[data-hero='par'], [data-hero='alpha'], .hero-btn-w", { autoAlpha: 1, y: 0 });
+
+            const tl = gsap.timeline({ defaults: { ease: "power2.out" } });
+            activeHeroTl = tl;
+            tl.to(".kinetic-hero-backdrop", { autoAlpha: 0, duration: 0.18 }, 0);
+            tl.to(".kinetic-hero-stage", { autoAlpha: 0, duration: 0.18 }, 0);
+            tl.set(".kinetic-hero-stage", { visibility: "hidden" });
+            tl.to(".nav-w", { autoAlpha: 1, y: 0, duration: 0.2 }, 0.04);
+            return;
           }
 
           const tl = gsap.timeline({ defaults: { ease: "power3.inOut" } });
@@ -4012,7 +4122,7 @@
 
           if (toggle) {
             toggle.onmouseenter = () => {
-              if (isKineticActive) return;
+              if (isKineticActive || isCompactViewport() || window.matchMedia("(pointer: coarse)").matches) return;
               if (scribble.length) animateScribble(scribble);
             };
           }
@@ -6604,7 +6714,7 @@
 
           <!-- Download & View Resume Actions -->
           <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px; padding-top: 10px; border-top: 2px dashed rgba(8, 8, 8, 0.2);">
-            <a href="./assets/V_S_Buvanesh_Raj_Resume.pdf" download="V_S_Buvanesh_Raj_Resume.pdf" class="social-neo-card" style="text-decoration: none; display: block;">
+            <a href="./assets/V_S_Buvanesh_Raj_Resume.pdf" download="V_S_Buvanesh_Raj_Resume.pdf" data-resume-download class="social-neo-card" style="text-decoration: none; display: block;">
               <div class="social-card-inner" style="background: #FFE500; border: 2.5px solid #080808; box-shadow: 4px 4px 0px #080808; border-radius: 10px; padding: 9px 14px; display: flex; align-items: center; justify-content: space-between; transition: all 0.2s;">
                 <span style="font-family: 'Work Sans', sans-serif; font-size: 13px; font-weight: 800; color: #080808; text-transform: uppercase; letter-spacing: 0.03em;">Download Resume (PDF)</span>
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#080808" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
@@ -7350,9 +7460,12 @@ Email: vsbuvaneshraj06@gmail.com | GitHub: github.com/buvanesh080606`;
         let lastBodyW = window.innerWidth;
         let lastBodyH = document.body.scrollHeight;
         const onResize = (force = false) => {
+          if (document.documentElement.classList.contains("em-scroll-lock")) {
+            return;
+          }
           const curW = window.innerWidth;
           const curH = document.body.scrollHeight;
-          const isMobile = curW <= 1024;
+          const isMobile = curW <= 1040;
           // On mobile, ignore height-only resizes caused by browser URL bar show/hide!
           if (isMobile && Math.abs(curW - lastBodyW) <= 2) {
             return;
