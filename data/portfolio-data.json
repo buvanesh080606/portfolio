@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "updatedAt": "2026-12-09T14:06:29.839Z"
+    "updatedAt": "2026-12-09T14:51:43.791Z"
   },
   "hero": {
     "brandName": "V. S. BUVANESH RAJ",
@@ -257,8 +257,8 @@
   },
   "resume": {
     "filePath": "./assets/V_S_Buvanesh_Raj_Resume.pdf",
-    "fileName": "V_S_Buvanesh_Raj_Resume.pdf",
-    "sizeBytes": 87810,
-    "updatedAt": "2026-12-09T14:06:29.839Z"
+    "fileName": "Buvaneshraj_resume.pdf",
+    "sizeBytes": 86327,
+    "updatedAt": "2026-12-09T14:51:43.791Z"
   }
 }
