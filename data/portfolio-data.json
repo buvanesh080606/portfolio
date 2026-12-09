@@ -1,7 +1,7 @@
 {
   "meta": {
     "version": 1,
-    "updatedAt": "2026-12-09T14:51:52.227Z"
+    "updatedAt": "2026-12-09T14:54:12.484Z"
   },
   "hero": {
     "brandName": "V. S. BUVANESH RAJ",
@@ -155,49 +155,6 @@
         "CSS3",
         "JavaScript"
       ]
-    },
-    {
-      "id": "bloodchain",
-      "title": "BloodChain AI",
-      "shortTitle": "BloodChain AI",
-      "subtitle": "Intelligent Blood Management System",
-      "category": "AI & ML Application",
-      "emType": "AI & ML",
-      "description": "AI-powered platform for blood inventory management, 7-day demand prediction, shortage detection, blood-group monitoring, and smart hospital/blood bank transfer recommendations.",
-      "emSummary": "7-day blood demand forecasting, shortage alerts, and inter-hospital transfer optimization.",
-      "tags": [
-        "Python",
-        "FastAPI",
-        "Next.js",
-        "Tailwind CSS",
-        "Machine Learning",
-        "PostgreSQL"
-      ],
-      "githubUrl": "https://github.com/buvanesh080606",
-      "buttonLabel": "View GitHub",
-      "gradient": "linear-gradient(135deg, #ff5575 0%, #9f1239 100%)",
-      "textColor": "#ffffff",
-      "titleColor": "#ffe600",
-      "numBg": "#ffe600",
-      "numColor": "#080808",
-      "featuredInEngineerMode": true,
-      "pipeline": [
-        "Next.js + TW",
-        "FastAPI + ML",
-        "PostgreSQL"
-      ],
-      "stackKeys": [
-        "python",
-        "fastapi",
-        "nextjs",
-        "tailwind",
-        "postgresql"
-      ],
-      "emTags": [
-        "7-Day Forecasting",
-        "Shortage Detection",
-        "Transfer Engine"
-      ]
     }
   ],
   "services": [
@@ -254,11 +211,5 @@
     "linkedinUrl": "https://linkedin.com/in/buvanesh-raj-2a1944301",
     "githubLabel": "/buvanesh080606",
     "githubUrl": "https://github.com/buvanesh080606"
-  },
-  "resume": {
-    "filePath": "./assets/V_S_Buvanesh_Raj_Resume.pdf",
-    "fileName": "Buvaneshraj_resume.pdf",
-    "sizeBytes": 86327,
-    "updatedAt": "2026-12-09T14:51:43.791Z"
   }
 }
